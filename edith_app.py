@@ -24,6 +24,11 @@ def memories():
 
 
 def reply(text, history, pdf, scope="All indexed PDFs",cfg=None):
+    if not pdf:
+        intro = re.sub(r"[^a-z ]", "", text.casefold()).strip()
+        if re.fullmatch(r"(?:(?:hey |hi )?edith )?(?:please )?(?:tell me (?:a bit |something )?about yourself|introduce yourself|who are you|what(?:s| is) your name|what can you do)(?: please)?", intro):
+            return ("I'm EDITH, a Windows study assistant. I can turn PDFs into notes and quizzes, "
+                    "explain text from screenshots and help you search the web with source links.")
     cfg=cfg or DEFAULTS
     import ollama
     system = ("You are EDITH, the user's personal assistant. "
@@ -43,7 +48,7 @@ def reply(text, history, pdf, scope="All indexed PDFs",cfg=None):
             refs += f"\n[{i}] {hit['file']}  /  page {hit['page']}"
         history = []
     else:
-        system += "Saved profile facts, if relevant:\n" + memories()
+        system += "These facts describe the human user only. Never claim them as your own. Use only when relevant:\n" + memories()
     messages = [{"role":"system","content":system}, *history, {"role":"user","content":text}]
     client = ollama.Client(host="http://127.0.0.1:11434", timeout=120)
     answer = client.chat(model=MODEL, messages=messages, keep_alive="1m",
