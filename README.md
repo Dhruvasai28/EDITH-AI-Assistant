@@ -1,19 +1,44 @@
 # EDITH 1.0
 
-A Windows study assistant with local chat, PDF retrieval and optional web search. The desktop shortcut opens the interface in an Edge app window or the default browser.
+**A Windows study assistant that runs on your laptop.** Turn a PDF into a practice quiz, check the passages behind an answer, or ask about an error in a screenshot. Local chat and PDF search work offline after setup.
 
-## Quick start
+[Install EDITH](#install-edith) · [Try Study Mode](#try-study-mode) · [Privacy](#privacy-and-sharing) · [Demo guide](DEMO.md)
 
-Use Windows 11, 64-bit [Python](https://www.python.org/downloads/windows/) 3.12 or newer with the Python launcher and Tk, and [Ollama](https://ollama.com/download/windows). No VS Code or paid API key is needed.
+![EDITH home with the assistant on standby, system usage and voice controls](edith-home.png)
 
-1. Extract the entire ZIP to a permanent, writable folder outside cloud sync. For an existing Nova Plus setup, close it and extract beside your existing .venv and jarvis.db to reuse your data. Back up those databases privately first.
-2. Launch Ollama. Double-click Setup_EDITH.cmd. It checks the local Python environment, installs missing core packages and downloads qwen2.5:1.5b through Ollama if needed. The model is about 1 GB. Internet is required for missing dependencies.
-3. Open the EDITH 1.0 desktop shortcut. Enter a preferred name or skip. Return to Memory to edit saved facts.
-4. Ask a question in Chat. Try “My favourite subject is physics.” Choose Save or Skip. Test recall in a new chat.
-5. Import a text PDF in Documents, then select Tools → Study. Choose Notes, Quiz or Plan. Enter a topic for focused retrieval. An empty query samples up to six passages and can miss pages.
-6. In Tools → Screen paste a cropped screenshot with Ctrl + V after Win + Shift + S. Review extracted text before submitting. Windows OCR reads text only. If unavailable, paste the text directly.
-7. In Tools → Web enter a public query. Review source links to verify generated summaries. Search providers can block automated requests. A manual search link is included.
-8. In Actions try “system status” or “open calculator”. Commands require confirmation. File search covers standard Desktop, Documents and Downloads folders. Screenshots capture the primary display and save under screenshots.
+## Install EDITH
+
+You'll need Windows 11, 64-bit [Python 3.12 or newer](https://www.python.org/downloads/windows/) with the Python launcher and Tk, and [Ollama](https://ollama.com/download/windows).
+
+1. [Download the source ZIP](https://github.com/Dhruvasai28/EDITH-AI-Assistant/archive/refs/heads/main.zip). Extract it into a permanent, writable folder outside cloud sync.
+2. Open Ollama, then double-click **Setup_EDITH.cmd** inside the extracted folder. Setup checks dependencies and downloads the Qwen 2.5 1.5B model if needed (about 1 GB).
+3. Launch **EDITH 1.0** from your desktop. The interface opens in an Edge app window or your default browser.
+
+Already using Nova Plus? Close it and back up your databases privately before placing the release files beside your existing `.venv` and `jarvis.db`.
+
+## Try Study Mode
+
+Import a PDF with selectable text in **Documents**. Open **Tools → Study**, pick the PDF and choose **Notes**, **Quiz** or **Plan**. Try a specific topic such as “satellite imagery” and expand **Check PDF excerpts** to compare the answer with the source.
+
+![Study Mode generating revision notes about a local AI memory system](edith-study.png)
+
+Leaving the topic blank samples up to six passages. A long document may contain important material outside that sample. The plan covers a single hour of revision.
+
+## What else can EDITH do?
+
+| Where | Try it |
+| --- | --- |
+| Chat | Say “My favourite subject is physics.” Approve the memory suggestion, then ask about it in a new chat. |
+| Tools → Screen | Press **Win + Shift + S**, crop an error message and paste it with **Ctrl + V**. Review the text before sending. Windows OCR reads text only. |
+| Actions | Enter “system status” or “open calculator” and review the confirmation. File search covers Desktop, Documents and Downloads. |
+| Tools → Web | Search for a public topic and open the linked sources to verify the summary. If a provider blocks the search, use the browser link. |
+
+<details>
+<summary>See Web search while EDITH summarises the results</summary>
+
+![Web search showing source links and snippets while the local summary is in progress](edith-web.png)
+
+</details>
 
 ## Optional voice
 
@@ -37,4 +62,4 @@ Share the original clean ZIP. Publish from a fresh extraction before running set
 
 The project was built with substantial AI assistance for code generation, debugging and documentation. Product direction, integration and hands-on laptop tests guided revisions.
 
-Run `.venv\\Scripts\\python.exe -m pip install reportlab` for the sample PDF fixture, then `.venv\\Scripts\\python.exe test_edition.py`. Tests use temporary databases and simulated model and search responses. Windows audio, OCR, shortcuts, actual model output and live search require separate checks.
+Run `.venv\Scripts\python.exe -m pip install reportlab` for the sample PDF fixture, then `.venv\Scripts\python.exe test_edition.py`. Tests use temporary databases and simulated model and search responses. Windows audio, OCR, shortcuts, actual model output and live search require separate checks.
