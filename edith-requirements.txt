@@ -1,0 +1,5 @@
+ollama>=0.6,<1
+psutil>=6
+pypdf>=5
+Pillow>=11
+pyttsx3>=2.98
